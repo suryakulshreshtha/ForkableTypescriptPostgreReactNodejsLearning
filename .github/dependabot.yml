@@ -1,0 +1,60 @@
+# Dependabot opens a pull request when a dependency has a newer release.
+# Minor and patch updates arrive grouped, majors one at a time, and nothing
+# is proposed until a release is 7 days old (cooldown), so a broken or
+# withdrawn release rarely reaches a PR.
+version: 2
+updates:
+  # The backend's package.json.
+  - package-ecosystem: "npm"
+    directory: "/backend"
+    schedule:
+      interval: "weekly"
+    groups:
+      npm-minor-and-patch:
+        update-types: ["minor", "patch"]
+    cooldown:
+      default-days: 7
+
+  # The frontend's package.json.
+  - package-ecosystem: "npm"
+    directory: "/frontend"
+    schedule:
+      interval: "weekly"
+    groups:
+      npm-minor-and-patch:
+        update-types: ["minor", "patch"]
+    cooldown:
+      default-days: 7
+
+  # The end-to-end suite's package.json.
+  - package-ecosystem: "npm"
+    directory: "/e2e"
+    schedule:
+      interval: "weekly"
+    groups:
+      npm-minor-and-patch:
+        update-types: ["minor", "patch"]
+    cooldown:
+      default-days: 7
+
+  # The actions used in .github/workflows.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      actions:
+        patterns: ["*"]
+    cooldown:
+      default-days: 7
+
+  # The pinned workflow linters (.github/workflow-lint/requirements.txt).
+  - package-ecosystem: "pip"
+    directory: "/.github/workflow-lint"
+    schedule:
+      interval: "monthly"
+    groups:
+      workflow-linters:
+        patterns: ["*"]
+    cooldown:
+      default-days: 7

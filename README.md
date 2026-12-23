@@ -55,7 +55,7 @@ The example app is a small **meditation practice platform** — a meditation lib
 
 ## Prerequisites
 
-- Node.js 20+ and npm
+- Node.js 22.22 or newer (the 22 or 24 LTS line) and npm. The frontend's test tools (Vitest 5, jsdom 31) need it, and Node 20 stopped receiving updates on 30 April 2026.
 - PostgreSQL 16 (or use the included `docker-compose.yml` if you have Docker)
 
 ## Setup
